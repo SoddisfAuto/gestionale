@@ -1,0 +1,19 @@
+[Unit]
+Description=Soddisfauto gestionale
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/soddisfauto
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=SODDISFAUTO_SECURE_COOKIES=1
+Environment=SODDISFAUTO_DB=/var/lib/soddisfauto/concessionario.sqlite
+ExecStart=/usr/bin/python3 /opt/soddisfauto/app.py
+Restart=always
+RestartSec=5
+User=soddisfauto
+Group=soddisfauto
+
+[Install]
+WantedBy=multi-user.target
